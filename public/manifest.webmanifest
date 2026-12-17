@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "BPSC TRE-4 English Prep",
+  "short_name": "TRE-4 English",
+  "description": "Prepare Smart. Practice More. Improve Every Day. Independent mobile-first exam preparation platform for BPSC TRE-4 English (Class 6–8 & Class 9–10).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f7fb",
+  "theme_color": "#142952",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

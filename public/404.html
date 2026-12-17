@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — BPSC TRE-4 English Prep</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = path.replace(/\/+$/, '');
+        var segments = base.split('/').filter(Boolean);
+        // Preserve the repository root segment when hosted at /<repo-name>/
+        var repoRoot = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        window.location.replace(repoRoot + '#/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to BPSC TRE-4 English Prep...</p>
+  </body>
+</html>

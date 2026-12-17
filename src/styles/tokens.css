@@ -1,0 +1,51 @@
+:root {
+  /* Brand & Surface Palette (Testbook-inspired high-contrast educational theme) */
+  --color-navy-900: #0f1f3d;
+  --color-navy-800: #142952;
+  --color-navy-700: #1e3a6e;
+  --color-primary: #1463ff;
+  --color-primary-hover: #0e4fd4;
+  --color-primary-soft: #e8f0ff;
+  --color-accent: #0095d9;
+  --color-accent-soft: #e6f6fd;
+
+  --color-bg: #f3f6fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafd;
+  --color-border: #dde4f0;
+  --color-border-strong: #c2cde0;
+
+  --color-text: #142033;
+  --color-text-secondary: #4a5970;
+  --color-text-muted: #6e7d94;
+
+  /* Semantic & Exam Palette States */
+  --color-success: #0e9f6e;
+  --color-success-soft: #e6f7f1;
+  --color-warning: #d97706;
+  --color-warning-soft: #fef5e7;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fdeaea;
+  --color-review: #7c3aed;
+  --color-review-soft: #f2ebfe;
+  --color-skip-e: #0284c7;
+  --color-skip-e-soft: #e0f2fe;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 3px rgba(15, 31, 61, 0.06);
+  --shadow-md: 0 6px 18px rgba(15, 31, 61, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 31, 61, 0.14);
+
+  /* Layout Dimensions */
+  --sidebar-width: 260px;
+  --topbar-height: 60px;
+  --bottomnav-height: 64px;
+}

@@ -1,0 +1,81 @@
+{
+  "authority": "BPSC Advt. No. 15/2026 (22.09.2026)",
+  "corrigendumVerificationStatus": "VERIFICATION_PENDING",
+  "corrigendumNote": "Third-party portals report a 29.09.2026 corrigendum, but no direct official bpsc.bihar.gov.in PDF was verified or uploaded. Verification remains PENDING.",
+  "confirmedExamStructure": {
+    "durationMinutes": 150,
+    "totalQuestions": 150,
+    "totalMarks": 150,
+    "meritMarks": 120,
+    "optionsCount": 5,
+    "skipOptionKey": "E"
+  },
+  "partScoring": {
+    "partI": {
+      "label": "Part-I: Language (Qualifying)",
+      "questionCount": 30,
+      "englishCount": null,
+      "languageChoiceCount": null,
+      "englishCountStatus": "PENDING_OFFICIAL_CONFIRMATION",
+      "qualifyingPercent": 30,
+      "includedInMerit": false,
+      "correctMark": 1,
+      "negativeMarkingStatus": "PENDING_OFFICIAL_CONFIRMATION",
+      "wrongAnswerPenalty": null,
+      "unselectedBlankPenalty": null,
+      "skipOptionPenalty": 0,
+      "autoApplyGlobalNegativeMarking": false
+    },
+    "partII": {
+      "label": "Part-II: General Studies",
+      "questionCount": 40,
+      "includedInMerit": true,
+      "correctMark": 1,
+      "negativeMarkingStatus": "CONFIRMED",
+      "wrongAnswerPenalty": 0.3333333333,
+      "unselectedBlankPenalty": 0.3333333333,
+      "skipOptionPenalty": 0
+    },
+    "partIII": {
+      "label": "Part-III: English Subject",
+      "questionCount": 80,
+      "includedInMerit": true,
+      "correctMark": 1,
+      "negativeMarkingStatus": "CONFIRMED",
+      "wrongAnswerPenalty": 0.3333333333,
+      "unselectedBlankPenalty": 0.3333333333,
+      "skipOptionPenalty": 0
+    }
+  },
+  "categoryQualifyingConfig": {
+    "keptSeparateFromPartI": true,
+    "cutoffsPercent": {
+      "UR": 40,
+      "BC": 36.5,
+      "EBC": 34,
+      "SC_ST_WOMEN_PWBD": 32
+    },
+    "denominatorStatus": "PENDING_OFFICIAL_CLARIFICATION",
+    "denominatorMarks": null
+  },
+  "historicalPyqPresets": {
+    "TRE-1-17MV": {
+      "label": "BPSC TRE-1.0 (2023) Paper-3 — Historical 1/4 Negative Marking",
+      "optionsMode": "legacy-5-option-de",
+      "negativeMarking": 0.25,
+      "unselectedPenalty": 0
+    },
+    "TRE-2-MIV-MAV": {
+      "label": "BPSC TRE-2.0 (2023) — Historical Zero Negative Marking",
+      "optionsMode": "legacy-5-option-de",
+      "negativeMarking": 0,
+      "unselectedPenalty": 0
+    },
+    "TRE-3-MIV-MAV": {
+      "label": "BPSC TRE-3.0 (2024) — Historical Zero Negative Marking",
+      "optionsMode": "legacy-5-option-de",
+      "negativeMarking": 0,
+      "unselectedPenalty": 0
+    }
+  }
+}
