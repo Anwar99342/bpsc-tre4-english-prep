@@ -8,6 +8,7 @@ import {
   Database,
   Flame,
   GraduationCap,
+  Share2,
   ShieldAlert,
   Sliders,
 } from 'lucide-react';
@@ -21,6 +22,7 @@ interface HomeDashboardProps {
   attempts: TestAttempt[];
   bookmarksCount: number;
   mistakesCount: number;
+  onShareClick?: () => void;
 }
 
 export function HomeDashboard({
@@ -30,6 +32,7 @@ export function HomeDashboard({
   attempts,
   bookmarksCount,
   mistakesCount,
+  onShareClick,
 }: HomeDashboardProps) {
   const pendingPyqsCount = allQuestions.filter(
     (q) => q.categoryGroup === 'PENDING_CLASS_VERIFICATION',
@@ -322,6 +325,16 @@ export function HomeDashboard({
           >
             <Sliders size={16} /> Local Admin &amp; Backups
           </button>
+          {onShareClick && (
+            <button
+              type="button"
+              className="btn btn-outline"
+              style={{ justifyContent: 'flex-start' }}
+              onClick={onShareClick}
+            >
+              <Share2 size={16} /> Share App Link
+            </button>
+          )}
         </div>
       </section>
 

@@ -14,6 +14,7 @@ import {
   Info,
   Menu,
   RefreshCw,
+  Share2,
   ShieldAlert,
   Sliders,
   Wifi,
@@ -32,6 +33,7 @@ interface AppShellProps {
   onInstallClick?: () => void;
   updateAvailable?: boolean;
   onApplyUpdate?: () => void;
+  onShareClick?: () => void;
   hideChrome?: boolean;
   pageTitle: string;
   children: ReactNode;
@@ -101,6 +103,7 @@ export function AppShell({
   onInstallClick,
   updateAvailable = false,
   onApplyUpdate,
+  onShareClick,
   hideChrome = false,
   pageTitle,
   children,
@@ -188,6 +191,16 @@ export function AppShell({
                 onClick={onInstallClick}
               >
                 <Download size={13} /> Install App
+              </button>
+            )}
+            {onShareClick && (
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                onClick={onShareClick}
+                aria-label="Share app link"
+              >
+                <Share2 size={13} /> Share
               </button>
             )}
             <span className="badge badge-primary hide-mobile-badge">No Login</span>

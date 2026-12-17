@@ -1,6 +1,10 @@
-import { ShieldCheck } from 'lucide-react';
+import { Share2, ShieldCheck } from 'lucide-react';
 
-export function AboutView() {
+interface AboutViewProps {
+  onShareClick?: () => void;
+}
+
+export function AboutView({ onShareClick }: AboutViewProps) {
   return (
     <div className="stack-lg">
       <div className="card stack-md">
@@ -64,6 +68,31 @@ export function AboutView() {
             </ul>
           </div>
         </div>
+
+        {onShareClick && (
+          <div
+            className="row-wrap"
+            style={{
+              justifyContent: 'space-between',
+              padding: 12,
+              borderRadius: 'var(--radius-sm)',
+              background: 'var(--color-surface-muted)',
+              border: '1px solid var(--color-border)',
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+                Share &amp; Install on Another Mobile Phone
+              </div>
+              <div className="muted" style={{ fontSize: '0.82rem' }}>
+                Copy the app URL or send it via WhatsApp to open and install via Add to Home screen.
+              </div>
+            </div>
+            <button type="button" className="btn btn-primary btn-sm" onClick={onShareClick}>
+              <Share2 size={15} /> Share App Link
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

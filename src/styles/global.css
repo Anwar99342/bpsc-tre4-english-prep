@@ -566,4 +566,10 @@ a {
   .hide-mobile-badge {
     display: none !important;
   }
+
+  .topbar-right .btn-sm {
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
 }

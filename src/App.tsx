@@ -14,6 +14,7 @@ import { PerformanceAnalytics } from './components/PerformanceAnalytics';
 import { QuestionBankView } from './components/QuestionBankView';
 import { ResourcesView } from './components/ResourcesView';
 import { ResultView } from './components/ResultView';
+import { ShareAppModal } from './components/ShareAppModal';
 import { TestRunner } from './components/TestRunner';
 import { TestSeriesView } from './components/TestSeriesView';
 import {
@@ -142,6 +143,7 @@ export function App() {
   const [deferredInstallPrompt, setDeferredInstallPrompt] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [applySwUpdate, setApplySwUpdate] = useState<(() => void) | null>(null);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -431,6 +433,7 @@ export function App() {
           attempts={attempts}
           bookmarksCount={bookmarks.length}
           mistakesCount={mistakes.length}
+          onShareClick={() => setShareModalOpen(true)}
         />
       );
     }
@@ -631,7 +634,7 @@ export function App() {
       return <ResourcesView rulesConfig={rulesConfig} />;
     }
     if (route === 'about') {
-      return <AboutView />;
+      return <AboutView onShareClick={() => setShareModalOpen(true)} />;
     }
     return (
       <div className="empty-state">
@@ -662,6 +665,7 @@ export function App() {
       onInstallClick={handleInstallApp}
       updateAvailable={Boolean(applySwUpdate)}
       onApplyUpdate={applySwUpdate ?? undefined}
+      onShareClick={() => setShareModalOpen(true)}
       hideChrome={route === 'test-runner'}
       pageTitle={ROUTE_TITLES[route]}
     >
@@ -671,6 +675,7 @@ export function App() {
         </div>
       )}
       {renderPage()}
+      {shareModalOpen && <ShareAppModal onClose={() => setShareModalOpen(false)} />}
     </AppShell>
   );
 }

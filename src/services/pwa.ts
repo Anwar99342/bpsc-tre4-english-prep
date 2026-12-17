@@ -1,3 +1,15 @@
+export const PUBLIC_APP_URL = 'https://anwar99342.github.io/bpsc-tre4-english-prep/';
+
+export function getShareableAppUrl(): string {
+  if (typeof window === 'undefined') return PUBLIC_APP_URL;
+  const { protocol, hostname, origin, pathname } = window.location;
+  if (protocol === 'file:' || hostname === 'localhost' || hostname === '127.0.0.1') {
+    return PUBLIC_APP_URL;
+  }
+  const cleanPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return `${origin}${cleanPath}`;
+}
+
 export interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
