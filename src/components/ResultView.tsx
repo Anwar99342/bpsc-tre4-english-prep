@@ -221,11 +221,11 @@ export function ResultView({
         <div className="alert alert-info" style={{ marginTop: 14 }}>
           <HelpCircle size={17} style={{ flexShrink: 0, marginTop: 2 }} />
           <div>
-            <strong>Scoring Snapshot:</strong> {summary.rulesSnapshotNote}
+            <strong>Scoring Rule:</strong> {summary.rulesSnapshotNote}
             {summary.unverifiedExcludedQuestions > 0 && (
               <div style={{ marginTop: 4 }}>
-                <strong>{summary.unverifiedExcludedQuestions}</strong> unverified or draft question(s)
-                in this test were strictly excluded from scored totals per verification rules.
+                <strong>{summary.unverifiedExcludedQuestions}</strong> question(s) without verified
+                official answer keys are excluded from scored totals.
               </div>
             )}
           </div>
@@ -236,7 +236,7 @@ export function ResultView({
       <div className="grid-2">
         <div className="card">
           <h3 style={{ marginTop: 0, fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Target size={17} /> Part-I & Category Qualifying Status
+            <Target size={17} /> Qualifying &amp; Merit Notes
           </h3>
           <div className="stack" style={{ gap: 10 }}>
             <div style={{ padding: 10, border: '1px solid var(--color-border)', borderRadius: 8 }}>
@@ -245,14 +245,19 @@ export function ResultView({
               </div>
               <div className="muted" style={{ fontSize: '0.82rem', marginTop: 4 }}>
                 {summary.partIQualifyingPassed === null
-                  ? 'Not applicable or no scored Part-I questions in this test.'
+                  ? summary.subjectScope === 'ENGLISH_SUBJECT_ONLY'
+                    ? 'Not included — this is an English Subject (Part-III) test only.'
+                    : 'Not applicable or no scored Part-I questions in this test.'
                   : summary.partIQualifyingPassed
                     ? 'Passed ≥ 30% on scored Part-I questions.'
                     : 'Below 30% on scored Part-I questions.'}
               </div>
-              <div style={{ marginTop: 6, fontSize: '0.78rem', color: 'var(--color-warning)' }}>
-                Part-I negative marking status: {rulesConfig.partScoring.partI.negativeMarkingStatus}
-              </div>
+              {(summary.partBreakdowns.some((b) => b.part === 'Part-I') ||
+                summary.subjectScope === 'COMPOSITE_TRE4_150') && (
+                <div style={{ marginTop: 6, fontSize: '0.78rem', color: 'var(--color-warning)' }}>
+                  Part-I negative marking status: {rulesConfig.partScoring.partI.negativeMarkingStatus}
+                </div>
+              )}
             </div>
 
             <div style={{ padding: 10, border: '1px solid var(--color-border)', borderRadius: 8 }}>
@@ -341,8 +346,7 @@ export function ResultView({
         <h3 style={{ marginTop: 0, fontSize: '1rem' }}>Topic-Wise Performance & Recommendations</h3>
         {summary.topicBreakdowns.length === 0 ? (
           <p className="muted" style={{ margin: 0 }}>
-            Topic accuracy requires scored (verified) questions. Currently all questions in this
-            attempt are unverified/excluded.
+            Topic accuracy requires questions with verified answer keys.
           </p>
         ) : (
           <div className="stack" style={{ gap: 12 }}>
@@ -454,7 +458,9 @@ export function ResultView({
                 ['INCORRECT', 'Incorrect'],
                 ['CORRECT', 'Correct'],
                 ['UNATTEMPTED', 'Skipped / Blank'],
-                ['UNVERIFIED', 'Unverified Excluded'],
+                ...(summary.unverifiedExcludedQuestions > 0
+                  ? ([['UNVERIFIED', 'Answer Key Pending']] as Array<[ReviewFilter, string]>)
+                  : []),
               ] as Array<[ReviewFilter, string]>
             ).map(([key, label]) => (
               <button
@@ -514,13 +520,13 @@ export function ResultView({
                           ? 'badge-success'
                           : q.provenanceLabel === 'PENDING VERIFICATION'
                             ? 'badge-warning'
-                            : 'badge-info'
+                            : 'badge-primary'
                       }`}
                     >
                       {q.provenanceLabel}
                     </span>
                     {!isScored && (
-                      <span className="badge badge-warning">Unverified / Excluded from Score</span>
+                      <span className="badge badge-warning">Answer Key Pending (Not Scored)</span>
                     )}
                     {isCorrect && (
                       <span className="badge badge-success">

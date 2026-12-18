@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { QuestionRecord } from '../../types/exam';
 import {
   buildCatalogTests,
   getBookletsWithAssignments,
@@ -22,12 +23,42 @@ describe('Stage 4: Question Bank & Category Isolation', () => {
     expect(pyqs.every((q) => q.optionMode === 'legacy-5-option-de')).toBe(true);
   });
 
-  it('keeps draft practice sets unapproved and non-scored until Admin approval, and isolates 6-8 from 9-10', () => {
-    const questions = getMergedQuestions({}, [], {});
-    const drafts = questions.filter((q) => q.isDraft === true);
-    expect(drafts.length).toBeGreaterThanOrEqual(20);
-    expect(drafts.every((q) => q.verificationStatus === 'DRAFT_PENDING_APPROVAL')).toBe(true);
-    expect(drafts.every((q) => q.includeInScoredResults === false)).toBe(true);
+  it('verifies all 20 starter practice questions while blocking unverified/draft items from scoring and isolating 6-8 from 9-10', () => {
+    const unverifiedCustom: QuestionRecord = {
+      id: 'test-unverified-blocked',
+      categoryGroup: 'class-6-8',
+      verifiedClassCategory: 'class-6-8',
+      paperPart: 'Part-III',
+      subject: 'English',
+      unit: 'Grammar',
+      topic: 'Grammar',
+      subtopic: 'Guard Check',
+      question: 'Unverified test guard question?',
+      options: { A: '1', B: '2', C: '3', D: '4', E: 'Do not want to answer' },
+      optionMode: 'tre4-skip-e',
+      verifiedAnswer: null,
+      explanation: '',
+      difficulty: 'easy',
+      questionType: 'SYLLABUS_BASED_PRACTICE',
+      provenanceLabel: 'SYLLABUS-BASED PRACTICE',
+      sourceDocument: 'Test',
+      verificationStatus: 'DRAFT_PENDING_APPROVAL',
+      includeInScoredResults: true, // should be forced false by getMergedQuestions
+    };
+
+    const questions = getMergedQuestions({}, [unverifiedCustom], {});
+    const blocked = questions.find((q) => q.id === 'test-unverified-blocked');
+    expect(blocked?.includeInScoredResults).toBe(false);
+
+    const verifiedStarter = questions.filter(
+      (q) =>
+        q.questionType !== 'ORIGINAL_PYQ' &&
+        q.id !== 'test-unverified-blocked',
+    );
+    expect(verifiedStarter).toHaveLength(20);
+    expect(verifiedStarter.every((q) => q.verificationStatus === 'VERIFIED')).toBe(true);
+    expect(verifiedStarter.every((q) => q.verifiedAnswer !== null)).toBe(true);
+    expect(verifiedStarter.every((q) => q.includeInScoredResults === true)).toBe(true);
 
     const c68Ids = new Set(questions.filter((q) => q.categoryGroup === 'class-6-8').map((q) => q.id));
     const c910Ids = new Set(
@@ -71,7 +102,7 @@ describe('Stage 4: Question Bank & Category Isolation', () => {
       expect(engFullMock?.targetQuestionCount).toBe(80);
       expect(engFullMock?.durationMinutes).toBe(80);
       expect(engFullMock?.contentPending).toBe(true);
-      expect(engFullMock?.verifiedAvailableCount).toBe(0);
+      expect(engFullMock?.verifiedAvailableCount).toBe(9);
       expect(engFullMock?.questionIds).toHaveLength(0);
       expect(engFullMock?.subjectScope).toBe('ENGLISH_SUBJECT_ONLY');
 
@@ -124,11 +155,11 @@ describe('Stage 4: Question Bank & Category Isolation', () => {
     const c910Mock = tests.find((t) => t.id === 'class-9-10-english-full-mock-80');
 
     expect(c68Mock?.contentPending).toBe(false);
-    expect(c68Mock?.verifiedAvailableCount).toBe(80);
+    expect(c68Mock?.verifiedAvailableCount).toBe(89);
     expect(c68Mock?.questionIds).toHaveLength(80);
 
     expect(c910Mock?.contentPending).toBe(true);
-    expect(c910Mock?.verifiedAvailableCount).toBe(0);
+    expect(c910Mock?.verifiedAvailableCount).toBe(9);
     expect(c910Mock?.questionIds).toHaveLength(0);
   });
 });

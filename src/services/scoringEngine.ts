@@ -264,7 +264,10 @@ export function scoreTre4OfficialAttempt(
       topicBreakdowns,
       strongTopics,
       weakTopics,
-      rulesSnapshotNote: `TRE-4 Official Engine (${rulesConfig.authority}). Part-I Negative Marking: ${rulesConfig.partScoring.partI.negativeMarkingStatus}. Category Cutoff Denominator: ${rulesConfig.categoryQualifyingConfig.denominatorStatus}.`,
+      rulesSnapshotNote:
+        test.subjectScope === 'ENGLISH_SUBJECT_ONLY'
+          ? `TRE-4 English Subject Mode (${rulesConfig.authority}): +1 Correct, -1/3 Incorrect, -1/3 Unselected Blank, Option (E) Skip = 0 penalty.`
+          : `TRE-4 Official Engine (${rulesConfig.authority}). Part-I Negative Marking: ${rulesConfig.partScoring.partI.negativeMarkingStatus}. Category Cutoff Denominator: ${rulesConfig.categoryQualifyingConfig.denominatorStatus}.`,
     },
   };
 }
